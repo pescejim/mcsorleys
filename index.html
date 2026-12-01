@@ -276,17 +276,25 @@
       @keyframes cheerHopT { 0%,100% { transform: translateX(-50%) translateY(0); } 35% { transform: translateX(-50%) translateY(-8px); } 70% { transform: translateX(-50%) translateY(1px); } }
       .lane .bartender.cheering { animation: cheerHop .55s ease-in-out 2; }
       .scene.cheering { box-shadow: 0 8px 24px var(--shadow), 0 0 0 2px rgba(224,170,62,.65), 0 0 34px rgba(224,170,62,.45); }
-      .crowd-cheer { position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%); z-index: 9; pointer-events: none; text-align: center; width: min(92%, 540px); }
+      /* Docked at the top of the play area, just under the bartender bar:
+         centred over the scene it used to cover the stools and taps in
+         Classic Shift and the middle bars in Tapper '83, right where the
+         player taps and navigates. Up here it only ever passes over the
+         lads' heads and the top edge of Bar 1 — the order bubbles, taps,
+         Bar 1–4 jump buttons and action buttons below stay clear, and
+         pointer-events: none lets every tap through regardless. */
+      .crowd-cheer { position: absolute; left: 50%; top: 90px; transform: translateX(-50%); z-index: 9; pointer-events: none; text-align: center; width: min(92%, 540px); }
+      @media (max-width: 560px) { .crowd-cheer { top: 114px; } }
       .crowd-cheer[hidden] { display: none !important; }
       .crowd-cheer .crowd-card {
         display: inline-block; background: rgba(20, 12, 3, .88); border: 2px solid var(--brass-bright);
-        border-radius: 14px; padding: 12px 20px 11px;
+        border-radius: 14px; padding: 9px 18px 8px;
         box-shadow: 0 10px 30px rgba(0,0,0,.5), 0 0 24px rgba(224,170,62,.35);
       }
       .crowd-cheer.show .crowd-card { animation: crowdPop 1.5s ease forwards; }
       @keyframes crowdPop { 0% { opacity: 0; transform: scale(.7) rotate(-2deg); } 12% { opacity: 1; transform: scale(1.08) rotate(1deg); } 22% { transform: scale(1); } 80% { opacity: 1; } 100% { opacity: 0; transform: scale(1.02) translateY(-6px); } }
-      .crowd-cheer .crowd-title { display: block; font-family: "Playfair Display", Georgia, serif; font-weight: 800; font-size: clamp(22px, 5vw, 32px); color: #ffe9a8; letter-spacing: .4px; line-height: 1.1; }
-      .crowd-cheer .crowd-sub { display: block; margin-top: 3px; font-size: 13.5px; font-weight: 700; color: #fdf6e3; opacity: .92; }
+      .crowd-cheer .crowd-title { display: block; font-family: "Playfair Display", Georgia, serif; font-weight: 800; font-size: clamp(20px, 4.5vw, 28px); color: #ffe9a8; letter-spacing: .4px; line-height: 1.1; }
+      .crowd-cheer .crowd-sub { display: block; margin-top: 2px; font-size: 12.5px; font-weight: 700; color: #fdf6e3; opacity: .92; }
       .crowd-burst { position: absolute; left: 50%; top: 50%; width: 0; height: 0; pointer-events: none; }
       .crowd-burst span {
         position: absolute; left: 0; top: 0; color: #7ed492; font-size: 18px; line-height: 1; opacity: 0;
